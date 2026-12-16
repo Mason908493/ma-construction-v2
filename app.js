@@ -155,7 +155,7 @@
   }
   const gal = $("#galleryGrid");
   gal.innerHTML = D.projects.map((p, i) => `
-    <button class="piece rv" type="button" data-id="${p.id}" data-type="${p.type}" aria-label="Open ${p.name}">
+    <button class="piece rv ${p.before ? "" : "no-before"}" type="button" data-id="${p.id}" data-type="${p.type}" aria-label="Open ${p.name}">
       <div class="piece-frame">
         <div class="layer after">${S.render(p.after, p.name + " after")}</div>
         <div class="layer before">${S.render(p.before, p.name + " before")}</div>
@@ -915,6 +915,23 @@
   addEventListener("popstate", () => route(location.hash));
   route(location.hash);
   firstRender = false;
+
+  /* ---------- long-page polish ---------- */
+  const bar = document.getElementById("progress");
+  if (bar) {
+    let raf = 0;
+    const setBar = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+    };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(setBar); }, { passive: true });
+    setBar();
+  }
+  // every section visible: this is a scrolling page, not a routed app
+  $$("main > section, main > div").forEach((el) => { el.hidden = false; });
+  const navLinksForScroll = $$(".nav-links a, .mobile-menu a");
+  navLinksForScroll.forEach((a) => a.addEventListener("click", () => setMenu(false)));
 
   observeReveals();
 })();

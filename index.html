@@ -839,9 +839,153 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   .ticker-track { animation: none; }
 }
 </style>
+
+<style id="premium-layer">
+/* ============================================================
+   Visual layer — depth, light, motion. Layered over the base.
+   ============================================================ */
+
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* film grain + warm light behind everything */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.55'/></svg>");
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 18% -8%, rgba(205,182,138,.13), transparent 70%),
+    radial-gradient(700px 480px at 92% 12%, rgba(196,204,186,.07), transparent 72%);
+}
+main, header, footer, .ticker, .mobile-menu { position: relative; z-index: 1; }
+
+/* type — more drama */
+.hero h1 { letter-spacing: -.022em; line-height: .96; }
+.hero h1 em, .sec-head h2 em { position: relative; }
+
+/* nav */
+.nav { backdrop-filter: blur(14px) saturate(1.2); transition: background .4s var(--ease); }
+.nav.scrolled { box-shadow: 0 1px 0 var(--line-dark), 0 18px 40px -30px rgba(0,0,0,.9); }
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 1px;
+  background: var(--champagne); transform: scaleX(0); transform-origin: left;
+  transition: transform .45s var(--ease);
+}
+.nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+/* ---------- hero ---------- */
+.hero { overflow: hidden; }
+.hero-art {
+  border-radius: 4px; overflow: hidden;
+  box-shadow: 0 40px 90px -40px rgba(0,0,0,.85), 0 0 0 1px var(--line-dark);
+  transition: transform .7s var(--ease), box-shadow .7s var(--ease);
+}
+.hero-art:hover { transform: translateY(-4px); box-shadow: 0 56px 110px -46px rgba(0,0,0,.9), 0 0 0 1px rgba(205,182,138,.35); }
+.hero-art img { animation: drift 26s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1.02) translate3d(0,0,0); } to { transform: scale(1.09) translate3d(-1.2%, -1%, 0); } }
+@media (prefers-reduced-motion: reduce) { .hero-art img { animation: none; } }
+
+/* ---------- doors ---------- */
+.serve { position: relative; }
+.sec-head.center { text-align: center; max-width: 780px; margin: 0 auto clamp(40px,5vw,72px); }
+.sec-head.center .eyebrow { justify-content: center; }
+.serve .lede { margin-inline: auto; }
+
+.doors { display: grid; gap: clamp(16px, 2vw, 26px); grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+@media (max-width: 900px) { .doors { grid-template-columns: 1fr; } }
+
+.door {
+  position: relative; display: flex; flex-direction: column; gap: 14px;
+  padding: clamp(24px, 2.6vw, 38px);
+  background: linear-gradient(170deg, rgba(236,235,229,.055), rgba(236,235,229,.012));
+  border: 1px solid var(--line-dark); border-radius: 4px;
+  transition: transform .5s var(--ease), border-color .5s var(--ease), background .5s var(--ease);
+}
+.door::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, var(--champagne), transparent);
+  opacity: 0; transition: opacity .5s var(--ease);
+}
+.door:hover { transform: translateY(-6px); border-color: rgba(205,182,138,.4); background: linear-gradient(170deg, rgba(236,235,229,.085), rgba(236,235,229,.02)); }
+.door:hover::before { opacity: 1; }
+.door-num { font-size: 11px; letter-spacing: .22em; color: var(--champagne); }
+.door h3 { font-family: var(--f-display); font-size: clamp(22px, 2vw, 28px); line-height: 1.12; margin: 0; }
+.door p { margin: 0; color: var(--on-dark-2); font-size: 15.5px; line-height: 1.62; }
+.door-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.door-list li { position: relative; padding-left: 18px; font-size: 14px; color: var(--on-dark-2); }
+.door-list li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border: 1px solid var(--champagne); transform: rotate(45deg); }
+.door-cta {
+  margin-top: auto; padding-top: 10px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--champagne-hi); text-decoration: none; display: inline-flex; gap: 8px; align-items: center;
+}
+.door-cta span { transition: transform .4s var(--ease); }
+.door-cta:hover span { transform: translateX(6px); }
+
+/* ---------- capabilities ---------- */
+.cap-grid { display: grid; gap: 1px; grid-template-columns: repeat(3, 1fr); background: var(--line-light); border: 1px solid var(--line-light); }
+@media (max-width: 860px) { .cap-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .cap-grid { grid-template-columns: 1fr; } }
+.cap { background: var(--sage); padding: clamp(22px, 2.4vw, 34px); transition: background .45s var(--ease); }
+.cap:hover { background: #cfd6c6; }
+.cap h3 { font-family: var(--f-display); font-size: clamp(19px, 1.5vw, 23px); margin: 0 0 8px; }
+.cap p { margin: 0; font-size: 14.5px; line-height: 1.6; color: var(--on-light-2); }
+.caps-note { margin-top: clamp(20px,2.4vw,30px); font-size: 14px; color: var(--on-light-2); }
+.caps-note a { color: var(--on-light); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- gallery / cards ---------- */
+.piece { transition: transform .55s var(--ease); }
+.piece:hover { transform: translateY(-4px); }
+.piece-frame { box-shadow: 0 26px 60px -34px rgba(0,0,0,.6); }
+.piece-frame img { transition: transform .9s var(--ease), filter .6s var(--ease); }
+.piece:hover .piece-frame img { transform: scale(1.045); }
+.piece.no-before .layer.before { display: none; }
+.piece.no-before .piece-hint { display: none; }
+.placard h3 { letter-spacing: -.01em; }
+.placard .num { color: var(--champagne-deep); }
+.placard .num b { font-variant-numeric: tabular-nums; }
+
+/* ---------- generic polish ---------- */
+.band { position: relative; }
+.band-ink { background-image: linear-gradient(180deg, rgba(255,255,255,.018), transparent 40%); }
+.sec-head h2 { letter-spacing: -.02em; }
+
+.btn {
+  position: relative; overflow: hidden; transition: transform .45s var(--ease), box-shadow .45s var(--ease), background .45s var(--ease);
+}
+.btn::after {
+  content: ""; position: absolute; inset: 0; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent, rgba(255,255,255,.22), transparent);
+  transition: transform .7s var(--ease);
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -18px rgba(0,0,0,.7); }
+.btn:hover::after { transform: translateX(120%); }
+
+.rv { will-change: transform, opacity; }
+
+/* stronger reveal */
+@keyframes riseStrong { from { opacity: 0; transform: translateY(26px) scale(.995); } to { opacity: 1; transform: none; } }
+.view-in, .rv.in { animation: riseStrong .85s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .view-in, .rv.in { animation: none !important; } }
+
+/* sticky scroll cue in the hero area is replaced by a progress bar */
+#nextBand { display: none !important; }
+/* no client words yet — keep the block out until real reviews exist */
+#testimonials { display: none !important; }
+#videos { display: none !important; }
+
+#progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 9999;
+  background: linear-gradient(90deg, var(--champagne-deep), var(--champagne-hi)); transition: width .12s linear; }
+
+/* footer breathing room */
+footer { border-top: 1px solid var(--line-dark); }
+</style>
+
 </head>
 <body>
-<div class="ribbon" id="ribbon">Preview build. Logo, photos, projects, numbers and testimonials are placeholders until real ones are added.<button type="button" aria-label="Hide preview notice" id="ribbonClose">×</button></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -850,13 +994,10 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
       <span class="logo-type"><b>M.A. Construction</b><span>SERVICES · TX</span></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#about">Who We Are</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#serve">Who We Serve</a></li>
       <li><a href="#process">Process</a></li>
-      <li><a href="#packages">Packages</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#calculator">Deal Calculator</a></li>
-      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#calculator">Calculator</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn" href="#contact" data-intent="property">Let's discuss your next project</a>
@@ -865,13 +1006,14 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
 </header>
 <div class="mobile-menu" id="mobileMenu" hidden>
   <button class="close" id="menuClose" aria-label="Close menu">×</button>
-  <a href="#about">Who We Are</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#gallery">Gallery</a><a href="#services">Services</a><a href="#calculator">Deal Calculator</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
-  <a class="btn" href="#contact" data-intent="property">Let's discuss your next project</a>
+  <a href="#work">Work</a><a href="#serve">Who We Serve</a><a href="#process">Process</a><a href="#calculator">Calculator</a><a href="#contact">Contact</a>
+  <a class="btn" href="#contact" data-intent="property">Submit a property</a>
 </div>
 
+<div id="progress" aria-hidden="true"></div>
 <main id="top">
   <!-- HERO -->
-  <section data-view="home" class="hero band-ink">
+  <section class="hero band-ink">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow hero-eyebrow"><span class="long">Investor-specialized remodeling · Austin &amp; Central Texas</span><span class="short">Investor-specialized · Austin &amp; Central TX</span></span>
@@ -896,10 +1038,10 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
     </div>
   </section>
 
-  <div data-view="home" class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
   <!-- WALK / ESTIMATE -->
-  <section data-view="home" class="band band-stone" id="walk">
+  <section class="band band-stone" id="walk">
     <div class="wrap walk-grid">
       <div class="walk-copy">
         <span class="eyebrow">Free property walks</span>
@@ -932,8 +1074,42 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
     </div>
   </section>
 
+
+  <!-- WHO WE SERVE -->
+  <section class="band band-ink serve" id="serve">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Who we work with</span>
+        <h2 class="rv">Three kinds of client. <em>One standard.</em></h2>
+        <p class="lede rv d1">Most of our work is for people who do this for a living. We also take a small number of homeowner projects, and we run specialty trade work for other builders.</p>
+      </div>
+      <div class="doors">
+        <article class="door rv">
+          <span class="door-num mono">01</span>
+          <h3>Investors &amp; funds</h3>
+          <p>Fix-and-flip, rentals, DSCR refis and portfolio rehabs. You get a free walk before you buy, a fixed-price line-by-line estimate within 12 hours, and a house finished in three to five weeks.</p>
+          <ul class="door-list"><li>Free property walks, any number of homes</li><li>Fixed-price bid, exact square footages</li><li>Draw schedules that work with hard money</li></ul>
+          <a class="door-cta" href="#contact" data-intent="property">Submit a property <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="door rv d1">
+          <span class="door-num mono">02</span>
+          <h3>Builders, GCs &amp; property managers</h3>
+          <p>Specialty trade and subcontract work for other construction companies, and make-readies for managers who need a unit turned fast. Same crews, same standards, your schedule.</p>
+          <ul class="door-list"><li>Stucco, paving, irrigation, site work</li><li>Turnovers and make-ready packages</li><li>Licensed, insured, photographed as we go</li></ul>
+          <a class="door-cta" href="#contact" data-intent="intro">Talk to us <span aria-hidden="true">&rarr;</span></a>
+        </article>
+        <article class="door rv d2">
+          <span class="door-num mono">03</span>
+          <h3>Homeowners</h3>
+          <p>We take a limited number of homeowner remodels each quarter, usually by referral. If you want a whole house or one room done properly, tell us what you have in mind.</p>
+          <ul class="door-list"><li>Whole-house and single-room remodels</li><li>Selections made once, up front</li><li>Photo updates while we work</li></ul>
+          <a class="door-cta" href="#contact" data-intent="intro">Start a conversation <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
   <!-- WORK / GALLERY -->
-  <section data-view="gallery" class="band band-paper" id="gallery">
+  <section class="band band-paper" id="work">
     <div class="wrap">
       <div class="gal-head">
         <div class="sec-head">
@@ -954,7 +1130,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- ROOM BY ROOM -->
-  <section data-view="gallery" class="band band-stone" id="rooms">
+  <section class="band band-stone" id="rooms">
     <div class="wrap">
       <div class="rooms-head">
         <div class="sec-head" style="margin:0">
@@ -973,7 +1149,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- REBUILD (scroll story) -->
-  <section data-view="retired" class="rebuild" id="rebuild" aria-label="A full rehab, day by day">
+  <section class="rebuild" id="rebuild" aria-label="A full rehab, day by day">
     <div class="rebuild-stage">
       <div class="wrap rebuild-grid">
         <div class="rebuild-copy">
@@ -994,7 +1170,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- PROCESS -->
-  <section data-view="process" class="band band-paper" id="process">
+  <section class="band band-paper" id="process">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">First call to keys</span>
@@ -1018,7 +1194,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- MULTI-VENDOR SUPPLY (end of process page) -->
-  <section data-view="process" class="band band-stone" id="supply" style="padding-block:clamp(56px,7vw,100px)">
+  <section class="band band-stone" id="supply" style="padding-block:clamp(56px,7vw,100px)">
     <div class="wrap">
       <div class="vendor">
         <div class="vendor-copy">
@@ -1033,7 +1209,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- WHY INVESTORS -->
-  <section data-view="about" class="band band-sage" id="why">
+  <section class="band band-sage" id="why">
     <div class="wrap">
       <div class="why-top">
         <div class="sec-head" style="margin:0">
@@ -1068,7 +1244,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- SERVICES -->
-  <section data-view="services" class="band band-ink" id="services">
+  <section class="band band-ink" id="services">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Services</span>
@@ -1092,9 +1268,29 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
       </div>
     </div>
   </section>
+  <!-- CAPABILITIES -->
+  <section class="band band-sage caps" id="capabilities">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Beyond the rehab</span>
+        <h2 class="rv">A rehab company <em>that can build.</em></h2>
+        <p class="lede rv d1">We run specialty and site work for other builders and on commercial exteriors. It is not what we advertise &mdash; it is what we are asked for, because we already have the crews and the standards.</p>
+      </div>
+      <div class="cap-grid">
+        <div class="cap rv"><h3>Stucco &amp; plaster</h3><p>Repair, patch and full application on residential and commercial exteriors.</p></div>
+        <div class="cap rv d1"><h3>Paving &amp; flatwork</h3><p>Driveways, aprons, walks and slabs. Tear-out, subgrade and pour.</p></div>
+        <div class="cap rv d2"><h3>Irrigation &amp; drainage</h3><p>Systems, grading and water management around a structure.</p></div>
+        <div class="cap rv"><h3>Site work</h3><p>Demo, haul-off, clearing and prep before the trades move in.</p></div>
+        <div class="cap rv d1"><h3>Commercial exteriors</h3><p>Retail and light commercial envelopes, facades and repairs.</p></div>
+        <div class="cap rv d2"><h3>Project management</h3><p>We coordinate subs and run the schedule when a client needs one company accountable.</p></div>
+      </div>
+      <p class="caps-note rv d2">Available through our builder and GC relationships. <a href="#contact" data-intent="intro">Ask us about a scope.</a></p>
+    </div>
+  </section>
+
 
   <!-- PACKAGES -->
-  <section data-view="packages" class="band band-stone" id="packages">
+  <section class="band band-stone" id="packages">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Packages</span>
@@ -1128,7 +1324,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- CALCULATOR -->
-  <section data-view="calculator" class="band band-ink" id="calculator">
+  <section class="band band-ink" id="calculator">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Deal calculator</span>
@@ -1160,10 +1356,10 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
     </div>
   </section>
 
-  <div data-view="calculator" class="calc-mini" id="calcMini" aria-hidden="true"><div><small id="miniLbl">Net profit</small><b id="miniVal"></b></div><a href="#calcResults">Full breakdown ↓</a></div>
+  <div class="calc-mini" id="calcMini" aria-hidden="true"><div><small id="miniLbl">Net profit</small><b id="miniVal"></b></div><a href="#calcResults">Full breakdown ↓</a></div>
 
   <!-- TESTIMONIALS -->
-  <section data-view="testimonials" class="band band-paper" id="testimonials">
+  <section class="band band-paper" id="testimonials">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow">Clients</span>
@@ -1180,7 +1376,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- AGENTS -->
-  <section data-view="services" class="band band-sagedeep" id="agents" style="padding-block:clamp(64px,8vw,110px)">
+  <section class="band band-sagedeep" id="agents" style="padding-block:clamp(64px,8vw,110px)">
     <div class="wrap agents">
       <div>
         <span class="eyebrow">Agents &amp; pre-listing</span>
@@ -1195,7 +1391,7 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
   </section>
 
   <!-- CONTACT -->
-  <section data-view="contact" class="band band-ink" id="contact">
+  <section class="band band-ink" id="contact">
     <div class="wrap contact">
       <div class="contact-side">
         <span class="eyebrow">Start a conversation</span>
@@ -1277,7 +1473,9 @@ body { font-optical-sizing: none; font-variation-settings: "opsz" 11; }
         <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true">M·A</span><span class="logo-type"><b>M.A. Construction</b><span>SERVICES · TX</span></span></a>
         <p class="foot-big">Time is money. <em>We build like it.</em></p>
       </div>
-      <div><h5>Explore</h5><ul><li><a href="#about">Who We Are</a></li><li><a href="#process">Process</a></li><li><a href="#packages">Packages</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#services">Services</a></li><li><a href="#calculator">Deal Calculator</a></li><li><a href="#testimonials">Testimonials</a></li></ul></div>
+      <div><h5>Explore</h5><ul><li><a href="#work">Work</a><a href="#serve">Who We Serve</a><a href="#process">Process</a><a href="#calculator">Calculator</a><a href="#contact">Contact</a>
+  <a class="btn" href="#contact" data-intent="property">Submit a property</a>
+</div>
       <div><h5>Contact</h5><ul><li id="fPhoneTxt"></li><li id="fEmailTxt"></li><li>San Marcos to Killeen, TX</li></ul></div>
       <div><h5>Follow</h5><ul><li><a id="lnIg" href="#">Instagram</a></li><li><a id="lnFb" href="#">Facebook</a></li><li><a id="lnG" href="#">Google reviews</a></li></ul></div>
     </div>
