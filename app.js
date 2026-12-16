@@ -17,7 +17,7 @@
   const TYPE = { flip: "Fix & flip", rental: "Rental / DSCR", makeready: "Make-ready", prelisting: "Pre-listing" };
 
   /* ---------- ribbon, nav, menu ---------- */
-  $("#ribbonClose").addEventListener("click", () => ($("#ribbon").hidden = true));
+  const _rb = $("#ribbonClose"); if (_rb) _rb.addEventListener("click", () => ($("#ribbon").hidden = true));
   const nav = $("#nav");
   addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), { passive: true });
   const menu = $("#mobileMenu");
