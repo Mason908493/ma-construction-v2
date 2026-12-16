@@ -745,6 +745,7 @@
   /* ---------- testimonials ---------- */
   let qi = 0, qTimer;
   function drawQuote(i) {
+    if (!D.testimonials || !D.testimonials.length) return;   // nothing to show yet
     qi = (i + D.testimonials.length) % D.testimonials.length;
     const t = D.testimonials[qi];
     $("#quoteStage").innerHTML = `<div class="quote rv in"><p>${t.quote}</p><footer><span>${t.who} · ${t.where}</span>${t.sample ? '<span class="sample-tag">Sample</span>' : ""}</footer></div>`;

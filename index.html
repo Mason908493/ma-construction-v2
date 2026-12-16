@@ -878,7 +878,12 @@ main, header, footer, .ticker, .mobile-menu { position: relative; z-index: 1; }
 .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
 
 /* ---------- hero ---------- */
-.hero { overflow: hidden; }
+.hero { overflow: hidden; padding-block: clamp(40px, 5vw, 74px) clamp(56px, 7vw, 104px); }
+.hero h1 { font-size: clamp(42px, 5.6vw, 88px); line-height: .98; }
+.hero .dim-top { display: none; }          /* kitchen dimension label — wrong for an exterior hero */
+.hero-grid { grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr); }
+.hero-art { padding: 0; }
+.hero-art figcaption { margin-top: 14px; }
 .hero-art {
   border-radius: 4px; overflow: hidden;
   box-shadow: 0 40px 90px -40px rgba(0,0,0,.85), 0 0 0 1px var(--line-dark);
@@ -1487,6 +1492,6 @@ footer { border-top: 1px solid var(--line-dark); }
 
 <script src="site-data.bdf18835c7.js"></script>
 <script src="scenes.js"></script>
-<script src="app.947a43f9e3.js"></script>
+<script src="app.47c018c9ec.js"></script>
 </body>
 </html>
